@@ -1,0 +1,5 @@
+name: path-guard
+version: "1.0.0"
+description: Keeps the home directory clean and asks the operator before touching sensitive config files.
+provides_hooks:
+  - pre_tool_call
