@@ -1,6 +1,16 @@
 # Hermes Path Guard
 
-A standalone extension for Hermes Agent.
+Prevent loose home-directory writes and request approval for sensitive file-tool edits in Hermes Agent.
+
+## Purpose and use cases
+
+Promote organized workspaces and native operator approval for sensitive file edits. The plugin covers native file tools and recognizable shell targets; it is not a filesystem sandbox or a complete shell policy.
+
+Typical use cases:
+
+- Redirect new scripts and repositories away from the home directory root.
+- Ask before editing recognized credential files or service configuration through file tools.
+- Keep temporary project artifacts inside dedicated working directories.
 
 ## Installation
 
