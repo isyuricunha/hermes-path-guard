@@ -88,12 +88,12 @@ def _terminal_targets(command):
     return found
 
 
-def _pre_tool_call(tool_name="", args=None, task_id="", **_kw):
+def _pre_tool_call(tool_name="", args=None, task_id="", *, loose_message=LOOSE, **_kw):
     args = args if isinstance(args, dict) else {}
     if tool_name == "terminal":
         names = _terminal_targets(str(args.get("command") or ""))
         if names:
-            return {"action": "block", "message": LOOSE.format(name=names[0])}
+            return {"action": "block", "message": loose_message.replace("{name}", names[0])}
         return None
     if tool_name not in FILE_TOOLS:
         return None
@@ -103,7 +103,7 @@ def _pre_tool_call(tool_name="", args=None, task_id="", **_kw):
         if p is None:
             continue
         if _loose(p):
-            return {"action": "block", "message": LOOSE.format(name=p.name)}
+            return {"action": "block", "message": loose_message.replace("{name}", p.name)}
         hit = _sensitive(p)
         if hit:
             key, why = hit
@@ -112,4 +112,11 @@ def _pre_tool_call(tool_name="", args=None, task_id="", **_kw):
 
 
 def register(ctx):
-    ctx.register_hook("pre_tool_call", _pre_tool_call)
+    template = ctx.get_config("loose_message", LOOSE)
+    if not isinstance(template, str) or "{name}" not in template:
+        template = LOOSE
+
+    def guard(tool_name="", args=None, task_id="", **kwargs):
+        return _pre_tool_call(tool_name, args, task_id, loose_message=template)
+
+    ctx.register_hook("pre_tool_call", guard)

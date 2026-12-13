@@ -40,6 +40,10 @@ Run `hermes --run-module unittest discover -s . -p test_compat.py` with Hermes 1
 
 CI runs offline regression tests against a pinned Hermes runtime. Semantic Release maintains version stamps and the changelog after successful tests on `main`. Releases do not deploy to a running agent.
 
+## Local preferences
+
+Set `plugins.entries.path-guard.settings.loose_message` to a local hint containing the literal placeholder `{name}`. This only changes the feedback for a blocked path. Path classification and approval rules are unchanged. Reload plugins after editing these settings.
+
 ## Release automation
 
 After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
